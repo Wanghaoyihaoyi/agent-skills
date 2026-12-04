@@ -1,4 +1,4 @@
 interface:
   display_name: "💰 Prune"
-  short_description: "减法式架构审查与重构：删除过时复杂度，直接实施并验证必要行为"
-  default_prompt: "使用 $prune 对当前项目执行减法式架构审查与重构，先显示 💰，再实施并验证证据充分的删减。"
+  short_description: "评估可退役的旧逻辑，按请求实施并验证清理"
+  default_prompt: "使用 $prune 检查指定项目或模块的旧逻辑。只要求评估时，列出候选、依据和删除影响。有实施授权时，清理证据充分的部分并验证。"
