@@ -49,6 +49,10 @@
 
 2026-11-25，`hunt` 和 `check` 参考 Cursor pstack 的[故障修复手册](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md)与[验证及交付指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md)，明确复现与交付证据应对应实际入口和目标；内容为独立整理，未复制上游代码或流程。
 
+## Cursor pstack
+
+2026-12-08，`skills/work-duck` 改编自 Lauren Tan 的 [pstack / poteto-mode](https://github.com/cursor/plugins/tree/main/pstack)：索引式入口、按任务的手册、按场景触发的原则和子代理统一规则的结构，以及各手册和原则的内容，均改写为中文并按本仓库的授权边界调整；未采用模型路由、云代理自动合并和不经确认的外部动作。`hunt`、`think`、`check` 的步骤也参考了其修 Bug 手册、architect 与验证交付指南。保留 `Copyright (c) 2026 Lauren Tan` 及 [MIT 许可证](skills/work-duck/LICENSE)。
+
 ## Kaneo 接口参考
 
 `skills/kaneo-workflow/SKILL.md` 的协作规则为独立编写，接口能力参考 [Kaneo 官方 MCP 说明](https://github.com/usekaneo/kaneo/tree/main/packages/mcp)。未打包 Kaneo 的源码、文档全文或凭据；目标实例能力需在连接时重新核对。
