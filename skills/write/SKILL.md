@@ -57,34 +57,11 @@ Default is a line-level rewrite of the supplied text. Take a mode only when its 
 | Long draft with several sections, tables, or images that needs structural work | load `references/mode-long-form.md` |
 | EN/CN pair or mixed Chinese/English copy to check for drift | load `references/write-zh-bilingual.md`, which owns the judgment the Punctuation Gate does not check |
 | Product, site, or app copy across locales ("本地化文案", "多语言文案", "localization copy", "i18n copy", runtime catalog, release feed copy) | load `references/write-product-localization.md` and follow its review procedure; add `references/write-zh-bilingual.md` when Chinese is a locale |
-| Document, PDF, or white paper to review | [Document Review](#document-review-mode) |
-| Paragraphs that read disconnected | [Paragraph Coherence](#paragraph-coherence-mode) |
-| Tweet, thread, or launch post | [Tweet / Social Post](#tweet--social-post-mode) |
+| Document, PDF, or white paper to review | [Document Review](references/specialized-review.md#document-review-mode) |
+| Paragraphs that read disconnected | [Paragraph Coherence](references/specialized-review.md#paragraph-coherence-mode) |
+| Tweet, thread, or launch post | [Tweet / Social Post](references/specialized-review.md#tweet--social-post-mode) |
 
-## Document Review Mode
-
-Activate when: PDF, document, white paper, "review this document", "check this document", "审稿"
-
-Review checklist:
-- **Privacy scan**: Flag sensitive information whose disclosure is not authorized for the intended audience. Preserve identity and experience the author explicitly supplies for this document or has already published; job seeking, employer names, and locations alone are not grounds to stop or delete content. Resolve uncertain disclosure before exposing it.
-- **Tone consistency**: Flag voice shifts, register mismatches, formulaic phrasing.
-- **Bilingual validation**: For CN/EN pairs, confirm translation accuracy and terminology consistency with `references/write-zh-bilingual.md`.
-- **Rendering check**: Placeholder text remaining (`Lorem ipsum`, `TODO`, `[TBD]`), broken image links.
-- **Durable-doc scan**: If the document is a review report, scorecard, or diagnostic snapshot, flag dated claims, stale line references, private paths, repo-specific commands, and current-score framing. Recommend extracting stable rules instead of preserving the snapshot as evergreen guidance.
-
-Output format: follow the requested review or rewrite; mention privacy only when an actionable disclosure concern remains.
-
-## Paragraph Coherence Mode
-
-Activate when: "连贯性", "段落连贯", "可读性", "coherence", "flow check", "段落顺不顺"
-
-Check unsignalled topic shifts, openings that do not follow the previous close, and monotone sentence length across a paragraph. Each fix is the minimal one: one word, one reordered clause, or one bridging sentence. Review requests get a numbered list with paragraph locations; explicit rewrite or file-edit requests get the minimal authorized edits without asking again.
-
-## Tweet / Social Post Mode
-
-Activate when: "推特", "twitter", "X推文", "tweet", "social post", "折叠长度", "长文推特", "发文"
-
-Use `references/write-zh-release-notes.md` when writing a Chinese announcement or release note. Choose the structure and tone from the actual audience, source material and platform; community thanks, a personal stance and an invitation close are optional, not required parts of every post.
+For substantive document reviews, paragraph coherence checks or social copy, open only the applicable [specialized editing mode](references/specialized-review.md). For a small wording edit, use the supplied intent and audience, make the smallest useful change and stop; do not run a document-wide preflight.
 
 ## Hard Rules
 

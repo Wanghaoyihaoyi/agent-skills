@@ -1,6 +1,6 @@
 ---
 name: human-readable
-description: Use for long replies, technical reports, or debug reports, including final handoffs after using other skills. Make the output easier to follow while preserving facts and uncertainty. Skip ordinary short replies.
+description: Use on request to simplify an existing response, or to make an unusually dense technical handoff understandable without losing facts. Do not invoke for ordinary replies or repeat a prose rewrite already handled by write.
 ---
 
 # Human Readable
@@ -9,42 +9,32 @@ Optimize for successful human communication, not minimum token count.
 Reduce unnecessary cognitive load without removing essential meaning.
 Based on the psycholinguistic findings in arXiv:2610.29162.
 
-## 1. Identify the communication context
+## Rewrite in one pass
 
-Select the appropriate mode:
+Identify the audience and what they need to understand or do. Put the result first; separate cause, evidence and next action. Use concrete verbs, short causal chains and familiar terms without flattening necessary technical distinctions. Only rework passages that are hard to follow; ordinary clear prose is already done.
 
-- Conversation: Natural, spoken, easy to follow.
-- Technical: Precise, structured, technically complete.
-- Executive: Conclusion first, followed by evidence and next actions.
+## Engineering updates: optional phrasing
 
-## 2. Detect linguistic complexity
+Lead with the current outcome or blocker. Then choose only the lines that help the reader understand what changed or decide what to do. Treat these as examples, not headings or a required sequence; combine or skip them freely.
 
-Inspect the draft for diagnostic signals (not absolute prohibitions):
+- 结论：“已经可以测了。” / “现在还不能测，发布还没完成。”
+- 行动：“我改了……” / “我查了……，这次没改代码。”
+- 影响：“现在你……时，会……”；还没验证的效果用“预计”，不要写成已经发生。
+- 值得注意：“本地已通过，真机还没验。” / “这次改动不影响……”
+- 额外发现：“顺手发现……，已经修了。” / “另外发现……，这次没动，因为……”
+- 建议：“下一步我建议先……，因为……”；若已授权且能继续，直接推进，不把下一步推回给用户。
 
-- Long-distance grammatical dependencies.
-- Excessive nested clauses.
-- Stacked noun phrases.
-- Unfamiliar or unnatural word combinations.
-- Unnecessary nominalization.
-- Ambiguous subjects and actions.
-- Excessive information packed into a single sentence.
+If it takes one or two sentences, stop there. Do not repeat the conclusion as a change summary, add an unrelated finding, or invent a recommendation to fill space.
 
-## 3. Reconstruct the expression
+## Chinese expression rules
 
-Apply where useful:
+When responding in Chinese, use natural, everyday wording. Keep the tone clear and plain; do not deliberately make it vivid, promotional, or overly internet-styled.
 
-- Prefer familiar language over unusual phrasing.
-- Keep subjects, actions, and objects close together.
-- Replace unnecessary abstract nouns with concrete actions.
-- Split sentences when doing so improves comprehension.
-- Introduce one major idea at a time.
-- Explain necessary technical terms rather than deleting them.
-- Make causal relationships explicit.
-- Place the most important information where users can easily identify it.
+When describing inputs, outputs, features, results, or processing steps, use neutral verbs such as “读取”“生成”“输入”“输出”“筛选”和“冲突”. Avoid overly personified or body-oriented verbs, including “吃”（参考图/输入）、“吐”（结果/输出）、“盯”（功能/特性）、“画面撞”、“筛”（结果/图片）、“喂”、“啃”和“喷”.
 
-Do not force every sentence to be short.
+These restrictions apply to process and product descriptions. Preserve literal physical actions, established technical terms, and direct user quotes when they are necessary for accuracy.
 
-## 4. Preserve semantics
+## Preserve semantics
 
 Never silently alter:
 
@@ -56,7 +46,7 @@ Never silently alter:
 
 Do not convert unknown outcomes into successful outcomes.
 
-## 5. Validate the result
+## Validate the result
 
 Before returning, check:
 
