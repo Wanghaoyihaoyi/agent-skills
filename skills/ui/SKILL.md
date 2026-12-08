@@ -7,7 +7,7 @@ description: 实现、优化和审查 Flutter、Web 或原生界面。覆盖 B �
 
 > 基于 [Tw93 / Waza 的 ui 技能](https://github.com/tw93/Waza/tree/main/skills/ui) 改编，保留 [MIT 版权声明](LICENSE)。B 端、移动端与桌面 Agent 规范分别注明上游版本和许可。
 
-实际执行界面任务时，首条进度消息以 `🥷` 开头。仅审查时保持只读。已授权实现时完成修改和相关验证。
+仅审查时保持只读。已授权实现时完成修改和相关验证。
 
 ## 先确定界面依据
 
