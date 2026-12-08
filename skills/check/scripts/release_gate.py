@@ -42,7 +42,7 @@ INPUT_LIMITS = {
 def run_git(root: Path, *args: str) -> tuple[int, str]:
     try:
         proc = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
+            ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-C", str(root), *args],
             capture_output=True,
             text=True,
             timeout=30,
@@ -62,9 +62,9 @@ def block(name: str, lines: list[str], status: str) -> None:
     print()
 
 
-def is_git_repo(root: Path) -> bool:
-    code, out = run_git(root, "rev-parse", "--is-inside-work-tree")
-    return code == 0 and out == "true"
+def git_worktree_root(root: Path) -> Path | None:
+    code, out = run_git(root, "rev-parse", "--show-toplevel")
+    return Path(out).resolve() if code == 0 and out else None
 
 
 def repo_file(root: Path, name: str) -> tuple[Path | None, str | None]:
@@ -179,24 +179,27 @@ def remote_sync(root: Path) -> None:
     block("REMOTE SYNC", lines, status)
 
 
-def latest_stable_reachable_tag(root: Path) -> str | None:
+def latest_stable_reachable_tag(root: Path, prefix: str) -> str | None:
     code, out = run_git(root, "tag", "--merged", "HEAD", "--sort=-version:refname")
     if code != 0 or not out:
         return None
     for line in out.splitlines():
         tag = line.strip()
-        parsed = parse_semver(tag)
+        if not tag.startswith(prefix):
+            continue
+        parsed = parse_semver(tag[len(prefix):])
         if parsed and parsed[1] is None:
             return tag
     return None
 
 
-def tag_baseline(root: Path) -> str | None:
-    tag = latest_stable_reachable_tag(root)
+def tag_baseline(root: Path, prefix: str) -> str | None:
+    tag = latest_stable_reachable_tag(root, prefix)
     if tag is None:
-        block("TAG BASELINE", ["no stable tag reachable from HEAD"], "N/A")
+        label = f" with prefix {evidence_value(prefix)}" if prefix else ""
+        block("TAG BASELINE", [f"no stable tag{label} reachable from HEAD"], "N/A")
         return None
-    code, count = run_git(root, "rev-list", "--count", f"{tag}..HEAD")
+    code, count = run_git(root, "rev-list", "--count", f"refs/tags/{tag}..HEAD")
     lines = [f"latest stable reachable tag: {tag}"]
     if code == 0:
         lines.append(f"commits since tag: {count}")
@@ -275,7 +278,7 @@ def collect_versions(root: Path) -> tuple[dict[str, str], list[str]]:
     return found, errors
 
 
-def version_sync(root: Path, tag: str | None) -> str | None:
+def version_sync(root: Path, tag: str | None, prefix: str = "") -> str | None:
     found, errors = collect_versions(root)
     if not found and not errors:
         block(
@@ -322,7 +325,7 @@ def version_sync(root: Path, tag: str | None) -> str | None:
             status = "WARN"
     if parsed_manifest and tag:
         lines.append(f"stable reachable tag: {tag}")
-        parsed_tag = parse_semver(tag)
+        parsed_tag = parse_semver(tag[len(prefix):])
         if parsed_tag:
             manifest_core, manifest_pre = parsed_manifest
             tag_core, tag_pre = parsed_tag
@@ -385,14 +388,21 @@ def changelog_mentions(root: Path, manifest: str | None) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="project root to inspect")
+    parser.add_argument(
+        "--tag-prefix",
+        help="literal prefix for this release family, e.g. demo- for demo-v1.2.3",
+    )
     args = parser.parse_args()
+    if args.tag_prefix == "":
+        parser.error("--tag-prefix must not be empty")
     root = Path(args.root).resolve()
 
     if not root.is_dir():
         block("RELEASE GATE", [f"root not found: {root}"], "N/A")
         return 0
 
-    if not is_git_repo(root):
+    worktree_root = git_worktree_root(root)
+    if worktree_root is None:
         block("WORKTREE STATE", ["not a git repository"], "N/A")
         block("REMOTE SYNC", ["not a git repository"], "N/A")
         block("TAG BASELINE", ["not a git repository"], "N/A")
@@ -402,8 +412,13 @@ def main() -> int:
 
     worktree_state(root)
     remote_sync(root)
-    tag = tag_baseline(root)
-    manifest = version_sync(root, tag)
+    prefix = args.tag_prefix or ""
+    if root != worktree_root and not prefix:
+        block("TAG BASELINE", ["component root; repository tags are not comparable without --tag-prefix"], "N/A")
+        tag = None
+    else:
+        tag = tag_baseline(root, prefix)
+    manifest = version_sync(root, tag, prefix)
     changelog_mentions(root, manifest)
     return 0
 

@@ -12,7 +12,8 @@ import yaml
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    skills = sorted((root / 'skills').iterdir())
+    skills = sorted(path for path in (root / 'skills').iterdir()
+                    if path.is_dir() and not path.name.startswith('.'))
     errors = []
     bash = shutil.which('bash')
     python_count = bash_count = 0
