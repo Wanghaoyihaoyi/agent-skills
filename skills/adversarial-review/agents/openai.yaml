@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adversarial review"
+policy:
+  allow_implicit_invocation: false

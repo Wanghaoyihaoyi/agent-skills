@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: Cross-model adversarial review of a change. Claude sends reviewers to Codex (`codex exec`), Codex sends them to Claude (`claude -p`), each attacking from a distinct lens (Skeptic / Architect / Minimalist), then a synthesized verdict with lead judgment. Read-only — produces a verdict, makes no changes. Use when asked for "adversarial review", "对手审查", "让 Codex/Claude 审一下", "交叉审查", or after a large diff, a finished plan phase, or a planning session when a second model's scrutiny is worth the cost.
+description: Cross-model adversarial review of a change. Claude sends reviewers to Codex (`codex exec`), Codex sends them to Claude (`claude -p`), each attacking from a distinct lens (Skeptic / Architect / Minimalist), then a synthesized verdict with lead judgment. Read-only — produces a verdict, makes no changes. Use only on explicit cross-model review requests or an applicable project rule; ordinary reviews, large diffs and completed plans do not trigger it.
 ---
 
 # Adversarial Review
@@ -8,6 +8,8 @@ description: Cross-model adversarial review of a change. Claude sends reviewers 
 Adapted from poteto/noodle for Claude Code and Codex. Spawn reviewers on the **opposite model** to challenge the work. The deliverable is a synthesized verdict — do NOT make changes.
 
 **Hard constraint:** reviewers MUST run through the opposite vendor's CLI (`codex exec` or `claude -p`). Do not use your own subagents as reviewers — they run on your own model, which defeats the purpose. If the opposite CLI is missing or fails, stop and report that; do not quietly fall back to same-model review.
+
+**Authorization:** A request for review, or a rule that calls for it, does not by itself authorize sending private project content to another provider. Run only if the recipient and scope are covered by the user's authorization; otherwise confirm, or report that external review was not run. Do not send credentials, full histories, or unrelated code.
 
 ## Step 1 — Load principles
 
@@ -29,13 +31,13 @@ Identify what to review from context (uncommitted diff, a branch vs its base, a 
 
 Collect the confirmed review scope in a per-run directory under the operating system's temporary directory. Include staged, unstaged and relevant untracked content when the target is current work; a plain `git diff` can miss parts of it. Record the base and current revision, the intent, constraints and relevant surrounding files. Do not include unrelated work or credentials.
 
-Choose the smallest set of independent lenses that can cover the actual risk: Skeptic for correctness, Architect for cross-boundary decisions, Minimalist for compensating complexity. File or line counts alone do not require more reviewers. Bound parallelism to available tools and resources.
+Choose the smallest set of independent lenses that can cover the actual risk: Skeptic for correctness, Architect for cross-boundary decisions, Minimalist for compensating complexity. File or line counts alone do not require more reviewers. If this is supporting another review, reuse its scope and evidence; challenge only the named uncertainty and return findings to the lead. Bound parallelism to available tools and resources.
 
 Lens definitions: `references/reviewer-lenses.md`. Prompt template: `references/reviewer-prompt.md`. Write each prompt to `$REVIEW_DIR/<lens>.prompt.md`.
 
 ## Step 3 — Spawn reviewers on the opposite model
 
-Run from the repo root so reviewers can read surrounding code. All reviewers are read-only. Resolve `REVIEW_DIR` to the per-run directory above. Check that the opposite CLI is installed and its current help supports the intended flags. The commands below are POSIX-shell examples, not a requirement for a particular operating system or tool API. Use the environment's supported process/background execution and polling; do not assume a tool parameter named `run_in_background` exists.
+Run from the isolated per-run directory above, with only material approved for that provider. Keep access scoped to that directory; do not attach the full repository by default. All reviewers are read-only. If the tool cannot reliably constrain what it can read or transmit, do not run it. Resolve `REVIEW_DIR` before changing directories. Check that the opposite CLI is installed and its current help supports the intended flags. The commands below are POSIX-shell examples, not a requirement for a particular operating system or tool API. Use the environment's supported process/background execution and polling; do not assume a tool parameter named `run_in_background` exists.
 
 **If you are Claude** — reviewers run on Codex:
 

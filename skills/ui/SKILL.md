@@ -26,7 +26,7 @@ description: 实现、优化和审查 Flutter、Web 或原生界面。覆盖 B �
 
 - 视觉打磨读 [视觉层级与细节调节](references/visual-refinement.md)，截图反馈读 [截图与渲染验证](references/mode-screenshot-iteration.md)。
 - 图表与密集数值读 [数据展示](references/design-data-viz.md)，原生过渡与反馈读 [原生动效](references/design-native-motion.md)。
-- 设计评审和交付走查按需读 [设计评审](references/design-review-table.md)。手机 Web 的浏览器差异可查 `mobile-native`。独立位图生成或编辑使用 `imagegen`。
+- 设计评审和交付走查按需读 [设计评审](references/design-review-table.md)。只有确有手机浏览器的视口、触控或滚动差异时才查 [mobile-native](../mobile-native/SKILL.md)，原生 Flutter/Android 不走该入口。独立位图生成或编辑使用 `imagegen`。
 
 ## 共同要求
 
@@ -38,6 +38,6 @@ description: 实现、优化和审查 Flutter、Web 或原生界面。覆盖 B �
 
 ## 验证与交付
 
-按真实运行时检查受影响的尺寸、主题、长文本与状态。截图用于布局与视觉。滚动、键盘、触控、动效、恢复和异步结果需要走实际操作。流程改动从入口走到完成或恢复，验证用户能发现动作、理解反馈并继续。
+先确认正在看的构建、设备／窗口、角色与实际状态，再检查受影响的尺寸、主题和长文本。不能把不同权限、数据或视口下的两张截图当作同条件对照。截图用于布局与视觉。滚动、键盘、触控、动效、恢复和异步结果需要走实际操作。流程改动从入口走到完成或恢复，验证用户能发现动作、理解反馈并继续。
 
 交付说明界面变化、覆盖场景与缺少的验证。可行时提供前后截图或录屏。审查指出位置、触发条件、用户影响和可执行的修改方向。

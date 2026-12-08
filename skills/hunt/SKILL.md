@@ -1,6 +1,6 @@
 ---
 name: hunt
-description: "Diagnoses failures and completes authorized repairs with evidence. Use when something errors, crashes, regresses, or used to work. 也用于关键路径、尾延迟、排队积压、跨服务卡点、CI 负载优化和偶发失败的证据诊断。不用于代码审查或新功能设计。"
+description: "Diagnoses failures and completes authorized repairs with evidence. Use when something errors, crashes, regresses, or used to work. 也用于关键路径、尾延迟、排队积压、跨服务卡点、CI 负载优化和偶发失败的证据诊断。已知运行症状用本技能；查差异中是否有缺陷用 code-review，新方案取舍用 think。"
 ---
 
 # Hunt: Diagnose and Resolve
@@ -11,11 +11,11 @@ description: "Diagnoses failures and completes authorized repairs with evidence.
 
 ## 找到能解释症状的原因
 
-从用户实际入口和预期出发，核对相关代码、运行版本、日志与状态。记录能区分假设的证据；多种症状可以有不同原因，不强行合并。历史仅提供线索，当前证据优先。
+从用户实际入口和预期出发，核对相关代码、运行版本、日志与状态。先写清哪条可观察结果算失败；复现前对齐会改变结论的入口、版本、实际生效配置与数据条件，隔离环境的差异单独注明。记录能区分假设的证据；多种症状可以有不同原因，不强行合并。历史仅提供线索，当前证据优先。
 
 选择能缩小不确定性的下一步：直接读调用链、最小复现、对照已知正常版本、日志或受控事件。修改行为前，应能说明具体原因、证据和修复为何有效；不要求固定句式或所有故障都走完同一验证阶梯。纯逻辑问题可由代码与确定性检查确认，时序判断需要实际事件顺序的证据。
 
-一次未复现不能证明没有问题；假设被证据否定就调整。反复失败时检查真正执行的入口、版本和下层状态，不继续盲改常量或重复重启。工具失败先核对错误与实际终态，采用已授权的等效路径；受理未知的操作先查结果，避免重复副作用，不重置凭据。
+一次未复现不能证明没有问题；把用户提出的原因当线索，证据指向别处就说明并转查。两次修法基于同一假设却过不了同一验收时，先做能区分竞争原因的检查（例如对照事件顺序、实际运行版本或生效入口），不继续盲改常量或重复重启。工具失败先核对错误与实际终态，采用已授权的等效路径；受理未知的操作先查结果，避免重复副作用，不重置凭据。
 
 ## 按问题选择诊断方法
 
@@ -27,7 +27,7 @@ description: "Diagnoses failures and completes authorized repairs with evidence.
 - **CI 负载与偶发失败**：[CI 历史与稳定性](references/ci-maintenance.md)。不把重跑变绿当修复。
 - **PDF、字体或打印渲染**：[渲染诊断](references/rendering-debug.md)；**IME 与 Unicode**：[输入与编码](references/ime-unicode.md)。
 
-跨端时追踪请求、会话、资源归属和实际副作用；需要项目的跨层行为能力时沿用已取得证据，不重新调查一轮。
+查故障以本技能为主。跨端时追踪请求、会话、资源归属和实际副作用；需要其他方法时，只补当前证据缺口，不另起一轮完整审查或调查。
 
 ## 修复与验证
 

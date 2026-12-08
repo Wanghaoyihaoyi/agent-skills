@@ -47,6 +47,8 @@
 
 2026-10-20，`skills/patch-audit/SKILL.md` 选择性吸收 [Cursor / cursor-team-kit 的 Thermo-Nuclear Code Quality Review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md)：结构退化的举证要求、跨过 1000 行时的职责审查，以及通过状态与边界简化下游分支。内容已精简改写，`skills/code-review/SKILL.md` 仅增加承接与报告规则，不复制整套流程。保留 `Copyright (c) 2026 Cursor` 及 [MIT 许可证](skills/patch-audit/LICENSE)。
 
+2026-11-25，`hunt` 和 `check` 参考 Cursor pstack 的[故障修复手册](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md)与[验证及交付指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md)，明确复现与交付证据应对应实际入口和目标；内容为独立整理，未复制上游代码或流程。
+
 ## Kaneo 接口参考
 
 `skills/kaneo-workflow/SKILL.md` 的协作规则为独立编写，接口能力参考 [Kaneo 官方 MCP 说明](https://github.com/usekaneo/kaneo/tree/main/packages/mcp)。未打包 Kaneo 的源码、文档全文或凭据；目标实例能力需在连接时重新核对。
