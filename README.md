@@ -1,6 +1,6 @@
 # Agent Skills
 
-在日常开发中维护的 19 个 AI 代理技能。覆盖需求梳理、问题排查、代码审查、架构精简、界面优化、研究和写作。
+在日常开发中维护的 20 个 AI 代理技能。覆盖需求梳理、问题排查、代码审查、架构精简、界面优化、研究和写作。
 
 这些技能采用 `SKILL.md` 目录格式，可用于 Codex、Claude Code 等支持 Agent Skills 的工具。其中 9 项技能基于 [Tw93](https://github.com/tw93)（[Mole](https://github.com/tw93/Mole) 的作者）的 [Waza](https://github.com/tw93/Waza) 仓库改编；其他参考来源也保留署名，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本仓库收录个人维护的通用技能，不包含平台内置技能、同步的第三方技能包或私有项目专用技能。
 
@@ -14,6 +14,7 @@
 | 开发与审查 | [hunt](skills/hunt/SKILL.md) | 先查清故障根因，再修复并验证 |
 | 开发与审查 | [code-review](skills/code-review/SKILL.md) | 审查改动、分支或 PR 的缺陷，逐项核实后报告 |
 | 开发与审查 | [adversarial-review](skills/adversarial-review/SKILL.md) | 通过另一家模型的命令行工具进行交叉审查 |
+| 开发与审查 | [split-review](skills/split-review/SKILL.md) | 合入前按责任边界分块，派独立审查者深审，再去重核实并按发生频率分级 |
 | 开发与审查 | [patch-audit](skills/patch-audit/SKILL.md) | 按需复审本轮新增机制、补丁链与结构退化，判断复杂度是否必要 |
 | 开发与审查 | [test-audit](skills/test-audit/SKILL.md) | 有效测试与行为验收，按风险补证据并审查低价值测试 |
 | 开发与审查 | [prune](skills/prune/SKILL.md) | 删除过时流程、冗余状态和无价值中间层 |
