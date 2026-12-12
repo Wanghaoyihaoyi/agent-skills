@@ -1,25 +1,16 @@
 ---
 name: mobile-native
-description: Diagnose and fix browser-specific touch, viewport, scroll, keyboard, safe-area and PWA behavior on phones, including uni-app H5 and WeChat WebView. Use for a concrete mobile web problem or an explicitly requested platform pass. Not for native Flutter/Android UI or general motion design.
+description: 排查手机网页、H5、PWA 和 WebView 特有的触控、滚动、视口、安全区与软键盘问题。原生 Flutter 或 Android 界面设计用 ui。
 ---
 
-<!-- Source: emilkowalski/skills (skills/mobile-native), lightly edited to drop references to sibling skills not installed here. -->
+# 手机网页排障
 
-# Feeling Native On Mobile
+核对设备、浏览器或内嵌容器，以及出问题的手势和页面状态。在目标环境重现，按症状查 [浏览器处理方法](references/browser-fixes.md)。
 
-## Start with the actual browser
+- 触摸延迟或悬停残留，查输入能力与控件反馈。
+- 键盘遮挡或高度跳动，比较可见视口、布局视口与安全区。
+- 滚动和手势冲突，找出谁接管了哪个方向的动作。
 
-Name the page, device/browser and failing gesture or state. Use the supplied evidence and ask only for a missing target. Reproduce the reported behavior before changing broad defaults. For an explicitly requested mobile pass, prioritize the user's high-frequency flows before polishing edge cases.
+优先局部修正，保留缩放、选文、焦点和混合输入能力。验证原操作及相邻正常行为，说明依据来自真机、模拟或静态检查。
 
-Locate the matching section in [browser remedies](references/browser-fixes.md):
-
-| Observed symptom | What to inspect |
-| --- | --- |
-| Stuck hover, gray tap flash, tap lag, selected button text | Capability-gated hover, visible feedback, touch and selection rules on the affected control |
-| Wrong height, keyboard overlap, input zoom, unsafe area, status color | Viewport units, input styling, safe-area and theme settings in the target browser |
-| Pull to refresh or gestures conflict | Scroll ownership, relevant axis and the affected gesture surface |
-| Fine in desktop emulation but wrong on the phone | Actual device/browser and its viewport/keyboard/gesture behavior |
-
-Prefer a scoped CSS or browser setting over device sniffing or extra JavaScript. Preserve zoom, keyboard focus, text selection where useful, and touch/mouse coexistence. If removing native tap highlight, retain visible interaction feedback. Do not copy the entire baseline into every page.
-
-Verify the original interaction and a neighboring normal interaction; for platform-specific behavior, use target hardware when available. State whether the evidence was a real-device run, emulation, or code inspection, and what remains unchecked. Do not block all useful work when hardware is missing.
+改编自 [emilkowalski/skills](https://github.com/emilkowalski/skills) 的 mobile-native。

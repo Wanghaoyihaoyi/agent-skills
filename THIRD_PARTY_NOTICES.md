@@ -15,16 +15,16 @@
 | `skills/write/` | [Tw93 / Waza · write](https://github.com/tw93/Waza/tree/main/skills/write) | 中英文写作说明、参考资料和检查脚本的改编与复用 |
 | `skills/learn/` | [Tw93 / Waza · learn](https://github.com/tw93/Waza/tree/main/skills/learn) | 参考上游研究工作流，重新编写本地研究入口 |
 | `skills/ui/` | [Tw93 / Waza · ui](https://github.com/tw93/Waza/tree/main/skills/ui) | 界面工作流和设计参考资料的改编；保留其他设计来源 |
-| `skills/ui/references/design-b-end.md` | [Ludi / b-end-design-system-skill（`f56256e`）](https://github.com/Ludi-Herry/b-end-design-system-skill/tree/f56256e0a7432bd2d60d317eb33048f2c09df296) | 业务页面骨架、组件选型、浮层与验收方法的改编；[MIT 许可证](skills/ui/LICENSE-LUDI) |
+| `skills/ui/references/design-b-end.md` | [Ludi / b-end-design-system-skill（`f56256e`）](https://github.com/Ludi-Herry/b-end-design-system-skill/tree/f56256e0a7432bd2d60d317eb33048f2c09df296) | 批量操作、表单与业务反馈检查的改编；[MIT 许可证](skills/ui/LICENSE-LUDI) |
 | `skills/ui/references/design-mobile.md` | [Ludi / mobile-design-system-skill（`093c88e`）](https://github.com/Ludi-Herry/mobile-design-system-skill/tree/093c88e90265e2b43efbca88c00800321abb2461) | 触控、安全区、导航、输入、浮层和信息流规范的改编；[MIT 许可证](skills/ui/LICENSE-LUDI) |
 | `skills/ui/references/design-desktop-agent.md` | [Ludi-Herry / desktop-agent-ui（`5ee4fea`）](https://github.com/Ludi-Herry/desktop-agent-ui/tree/5ee4fea59c279965e1a6b4b967d23d302a583dcc) | 桌面运行时、Agent 控制权、窗口、输入和滚动工程规范的改编；[MIT 许可证](skills/ui/LICENSE-DESKTOP-AGENT-UI) |
-| `skills/ui/references/visual-refinement.md` | [Damir Sokolovsky / unslop](https://github.com/heydamir/unslop) | 选择性改编视觉层级、细节打磨与分轮验证方法，结合本地跨平台约束重写；上游采用 [CC BY 4.0](https://github.com/heydamir/unslop/blob/main/LICENSE) |
+| `skills/ui/references/visual-refinement.md` | [Damir Sokolovsky / unslop](https://github.com/heydamir/unslop) | 选择性改编视觉层级、细节打磨与渲染验证方法，结合本地跨平台约束重写；上游采用 [CC BY 4.0](https://github.com/heydamir/unslop/blob/main/LICENSE) |
 | `skills/adversarial-review/` | [poteto/noodle](https://github.com/poteto/noodle) | 原说明标注为改编；保留 [MIT 许可证](licenses/poteto-noodle-LICENSE.txt) |
 | 已移除的 `how` 技能（历史归属） | [poteto/how](https://github.com/poteto/how) | 原说明标注为改编；保留 [MIT 许可证](licenses/poteto-how-LICENSE.txt) |
 | `skills/read/scripts/fetch.sh`、`fetch_feishu.py`、`fetch_weixin.py` | [joeseesun/qiaomu-markdown-proxy](https://github.com/joeseesun/qiaomu-markdown-proxy) | 原脚本标注为受其实现思路启发；保留致谢及 [MIT 许可证](licenses/joeseesun-qiaomu-markdown-proxy-LICENSE.txt) |
-| `skills/ui/references/design-reference.md` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 部分检查来源；本地资料为整理与改写，保留 [Apache 2.0 许可证](licenses/pbakaus-impeccable-LICENSE.txt) 和 [上游声明](licenses/impeccable-NOTICE.md) |
-| `skills/ui/references/design-reference.md` | [getdesign.md](https://getdesign.md)、[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 设计资料来源；保留 [MIT 许可证](licenses/getdesign-LICENSE.txt) |
-| `skills/ui/references/design-reference.md` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 部分检查来源；保留 [MIT 许可证](licenses/Leonxlnx-taste-skill-LICENSE.txt) |
+| `skills/ui/references/visual-refinement.md` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 部分检查来源；本地资料为整理与改写，保留 [Apache 2.0 许可证](licenses/pbakaus-impeccable-LICENSE.txt) 和 [上游声明](licenses/impeccable-NOTICE.md) |
+| `skills/ui/references/visual-refinement.md` | [getdesign.md](https://getdesign.md)、[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 设计资料来源；保留 [MIT 许可证](licenses/getdesign-LICENSE.txt) |
+| `skills/ui/references/visual-refinement.md` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 部分检查来源；保留 [MIT 许可证](licenses/Leonxlnx-taste-skill-LICENSE.txt) |
 | `skills/write/references/write-technical.md` | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | 原说明标注为参考部分清晰表达原则的独立改写；保留 [MIT 许可证](licenses/danyuchn-asd-ste100-skill-LICENSE.txt) |
 
 ## 工程方法参考

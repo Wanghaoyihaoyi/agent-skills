@@ -8,7 +8,7 @@
 
 | 类别 | 技能 | 用途 |
 | --- | --- | --- |
-| 工作方式 | [work-duck](skills/work-duck/SKILL.md) | 手动开启的工作模式：按任务选手册逐步推进，按场景读原则，子代理共用一份规则；改编自 Cursor pstack |
+| 工作方式 | [work-duck](skills/work-duck/SKILL.md) | 手动开启的工作模式：按目标选用手册，子代理共用一份规则；改编自 Cursor pstack |
 | 需求与理解 | [goal-prompt](skills/goal-prompt/SKILL.md) | 把目标梳理成可执行任务，在已有授权下完成开发与交付 |
 | 需求与理解 | [think](skills/think/SKILL.md) | 在实施前明确方案、约束、取舍和验证方式 |
 | 开发与审查 | [hunt](skills/hunt/SKILL.md) | 先查清故障根因，再修复并验证 |
@@ -22,7 +22,7 @@
 | 交付与维护 | [batch-commit](skills/batch-commit/SKILL.md) | 将已授权改动按功能拆成清楚的提交 |
 | 交付与维护 | [check](skills/check/SKILL.md) | 检查发布准备度，完成已授权的交付和队列维护 |
 | 交付与维护 | [health](skills/health/SKILL.md) | 检查代理配置、指令漂移与可维护性，按需对照重放单条规则 |
-| 界面 | [ui](skills/ui/SKILL.md) | 实现、优化和审查布局、文案及交互状态 |
+| 界面 | [ui](skills/ui/SKILL.md) | 根据内容、品牌与场景自主设计，结合实际渲染和操作打磨界面 |
 | 界面 | [mobile-native](skills/mobile-native/SKILL.md) | 修复手机网页的触摸、滚动、安全区和显示问题 |
 | 研究与表达 | [read](skills/read/SKILL.md) | 读取链接或 PDF，按需要提取、概括或保存内容 |
 | 研究与表达 | [learn](skills/learn/SKILL.md) | 研究陌生领域，综合材料并保留来源依据 |
@@ -61,7 +61,7 @@ done
 
 目录链接适用于 macOS/Linux。也可以复制完整技能目录（包含脚本、参考资料和许可证），但复制安装需要手动同步。Codex 的目录发现和调用方式见 [官方技能文档](https://learn.chatgpt.com/docs/build-skills)；Claude Code 见 [官方技能文档](https://code.claude.com/docs/en/skills)。
 
-`goal-prompt` 按任务缺口使用同级的 `think`、`hunt`、`ui`、`patch-audit`、`code-review`、`check` 和 `test-audit`，不是每次全部运行。完整开发流程建议同时安装这些技能；已有同版本证据复用，缺少可选能力时说明限制。
+按需求安装。普通任务可直接完成，遇到具体问题再选择对应技能。审查、测试和交付可以复用同一版本的有效证据。
 
 ## 使用
 
@@ -85,15 +85,16 @@ $health 从近期会话找一条误导代理的 AGENTS.md 规则，在隔离环�
 | 当前需求 | 使用入口 | 后续 |
 | --- | --- | --- |
 | 想法还不清楚，希望梳理并完成开发 | `goal-prompt` | 按需借用 think；一份摘要，只补必要决定，已有实施授权直接继续 |
-| 只判断设计、架构或方案取舍 | `think` | 交付结论或方案；未授权不实施 |
+| 产品、架构或技术方案取舍 | `think` | 交付结论或方案；未授权不实施 |
+| 新页面、改版或截图反馈 | `ui` | 沿用明确的设计约束，自主决定视觉方案。仅手机浏览器特有的问题用 `mobile-native` |
 | 明确的小修改 | 直接提出修改要求 | 按风险实施与验证，不先套完整规划 |
 | 死代码、废弃实验或常量化开关 | `prune` | 交叉核实代码、配置和运行证据；全量审计对账清单，保留应急能力 |
 | CI 成本或偶发失败 | `hunt` | 按历史量化收益，修复明确原因；测试有效性由 test-audit 承接 |
-| 规则导致无效工作 | `health` | 先用会话定位一条规则；已要求实验时隔离对照重放 |
+| 规则导致无效工作 | `health` | 先定位实际生效的指令，获准实验时隔离对照重放 |
 | 已有故障 | `hunt` | 查清根因，在有效授权内修复和验证 |
 | 审查代码缺陷 | 本仓库 `code-review` | 默认只读；修复、对外评论分别按实际授权 |
 | 复审本轮复杂度 / 清理已有架构 | `patch-audit` / `prune` | 前者针对本轮改动，后者针对明确架构范围；复用同等检查证据 |
-| 编写或审查测试、修复回归与行为验收 / 交付收尾 | `test-audit` / `check` | 先明确独立预期与证据层级，达到停止条件就交付；不自动开启全仓清理或发布 |
+| 测试设计、覆盖与验收 / 交付收尾 | `test-audit` / `check` | 先明确独立预期与证据层级，达到停止条件就交付；不自动开启全仓清理或发布 |
 
 `think` 是设计能力，`goal-prompt` 是完整任务入口，不需要先手动运行一个再复制到另一个。用户已要求实施时不重新索取“开干”；仅方案讨论等待必要实施授权。`patch-audit` 仅在用户要求该类复审或代码简化，或符合其[自动触发条件](skills/patch-audit/SKILL.md#自动触发与结论复用)时执行；普通局部实现和行数增长本身不触发，已审内容不因拆分提交或 amend 说明重复运行。
 

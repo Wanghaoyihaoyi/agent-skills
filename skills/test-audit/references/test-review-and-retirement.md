@@ -4,8 +4,8 @@ Use the relevant section to review existing tests. Do not run a subsystem-wide c
 
 ## Junk patterns
 
-The shared checklist for both modes: the authoring gate rejects a new test that
-matches one, and audits hunt for existing tests that do.
+Use these patterns to spot weak tests. Check the independent contract and
+remaining coverage before deciding whether to rewrite or remove a test.
 
 - assertion-free coverage probes;
 - self-comparisons and identity copiers;
