@@ -1,6 +1,6 @@
 interface:
   display_name: "开工鸭"
-  short_description: "按任务选用开发手册，保留项目约束、验证依据和协作边界"
-  default_prompt: "用 $work-duck 处理我的任务，按需要选用手册，并核实结果。"
+  short_description: "自主推进开发任务，接续已有工作，核实用户实际得到的结果"
+  default_prompt: "用 $work-duck 按我的目标推进任务，具体做法你来判断，完成后核实结果。"
 policy:
   allow_implicit_invocation: false

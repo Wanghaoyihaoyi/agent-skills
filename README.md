@@ -8,7 +8,7 @@
 
 | 类别 | 技能 | 用途 |
 | --- | --- | --- |
-| 工作方式 | [work-duck](skills/work-duck/SKILL.md) | 手动开启的工作模式：按目标选用手册，子代理共用一份规则；改编自 Cursor pstack |
+| 工作方式 | [work-duck](skills/work-duck/SKILL.md) | 手动开启「开工鸭」，自主推进和接手开发任务，核实交付结果。改编自 Cursor pstack |
 | 需求与理解 | [goal-prompt](skills/goal-prompt/SKILL.md) | 把目标梳理成可执行任务，在已有授权下完成开发与交付 |
 | 需求与理解 | [think](skills/think/SKILL.md) | 在实施前明确方案、约束、取舍和验证方式 |
 | 开发与审查 | [hunt](skills/hunt/SKILL.md) | 先查清故障根因，再修复并验证 |
@@ -68,6 +68,7 @@ done
 在 Codex 中可用 `$技能名` 显式调用，在 Claude Code 中可用 `/技能名` 调用，也可用自然语言提出匹配任务。
 
 ```text
+$work-duck 接着做上次的导出功能，核对已有进度，完成后用实际导出的文件验证。
 $hunt 查清这个接口为什么偶尔返回错误，并修复根因。
 $patch-audit 检查本次改动是否堆叠了不必要的补丁。
 $test-audit 按有效测试与行为验收规则处理本次改动，先明确业务预期，复用已有检查并说明验证边界。

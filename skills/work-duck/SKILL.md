@@ -1,47 +1,26 @@
 ---
 name: work-duck
-description: "手动开启开工鸭：按任务选用开发手册和协作规则。用于用户点名开工鸭、/work-duck，或要求按这套方式工作。"
+description: 手动开启开工鸭，自主推进开发任务、接手未完工作并核实交付结果。
 disable-model-invocation: true
 ---
 
 # 开工鸭
 
-按目标选用下方手册。小改直接做，复杂任务围绕关键依赖和验收结果安排工作。已有明确方向就继续，出现会改变结果的取舍再比较方案。长任务或无人值守时，用 [决策日志](references/decision-log.md) 留下恢复工作所需的信息。
+按用户要的结果决定做到哪一步。只问原因、计划、评审或状态时，给出判断和依据。已经委托实施，就把能独立完成的部分做完，验证后按授权交付。
 
-主代理核对结果和证据。只在有分工价值且允许委派时派发工作。子代理任务说明开头指向 [worker.md](worker.md) 的绝对路径，再写明范围、依据和验收标准。较大改动交给未参与编写的独立审查者。跨厂商审查需相应授权。
+**主动做判断。** 小改直接做。方向开放时，结合实际内容拿出最有把握的方案。比如新界面先做出能操作的版本，亲自看渲染、走主流程，再根据体验打磨。有实质分歧且对照能帮助选择时，再比较方案。只在具体问题上借用专项技能。
 
-遵守用户和项目的授权范围。要求持续推进不会新增合并、部署、生产访问、删除数据、外发或付费权限。优先完成不受阻的部分，交付时说明实际影响、证据、尚缺的验证和必要决定。
+**卡住时换证据。** 复杂任务先解决最可能改变方案的未知。反复失败时，找出几次尝试共用的假设，做一个能推翻它的检查。遇到局部阻塞，先推进不依赖它的部分。确需用户决定时，说明影响和建议。
+
+**收尾前想一想。** 如果用户只回一句“继续”，还有什么会影响这次交付？在授权内能做的就现在做。从实际使用入口核实结果，复用仍有效的证据，说明变化和未验证的部分。
+
+持续推进不扩大权限。写入、发送或扣费结果不明时先查原操作，避免重复执行。
+
+## 需要时再查
+
+- [长任务、接手与暂停](references/continuity.md)
+- [现场诊断、性能、视觉还原与模型评测](references/evidence.md)
+- [跟进 PR、发布与清理工作树](references/delivery.md)
+- [委派与独立审查](worker.md) 仅在允许分工时使用。较大改动由未参与编写的人或代理独立审查，主代理核实结论。
 
 改编自 Lauren Tan 的 [pstack / poteto-mode](https://github.com/cursor/plugins/tree/main/pstack)，保留 [MIT 许可证](LICENSE)。
-
-## 原则
-
-遇到具体问题再查 [设计取舍](principles/core.md)、[架构与状态](principles/architecture.md)、[验证与度量](principles/verification.md) 或 [协作分工](principles/delegation.md)。
-
-## 手册
-
-| 情况 | 手册 |
-| --- | --- |
-| 只问原因、怎么运作、为什么这样设计，不改代码 | `playbooks/investigation.md` |
-| 报错、不动作、回归、偶发失败，要修 | `playbooks/bug-fix.md` |
-| 一次性的慢、卡、贵 | `playbooks/perf-issue.md` |
-| 对一个可测指标持续优化到目标 | `playbooks/hillclimb.md` |
-| 进程正在出问题，要抓现场 | `playbooks/runtime-forensics.md` |
-| 已有日志、追踪、堆快照等产物，从中诊断 | `playbooks/trace-forensics.md` |
-| 做新功能、新行为 | `playbooks/feature.md` |
-| 改结构不改行为 | `playbooks/refactoring.md` |
-| 要定一个设计或行为分歧 | `playbooks/prototype.md` |
-| 迁移界面，要像素级一致 | `playbooks/visual-parity.md` |
-| 已有 diff 或 PR，问对不对、是不是在打补丁 | `playbooks/review.md` |
-| 改完有没有用、真机或用户可见效果验收 | `playbooks/acceptance.md` |
-| 提示词、人设、技能等的前后对照评测 | `playbooks/eval.md` |
-| 新建或修改技能、规则文档 | `playbooks/authoring-a-skill.md` |
-| 只要多阶段或多 PR 计划，不实施 | `playbooks/multi-phase-plan.md` |
-| 给了完成条件，要求一直做到完成 | `playbooks/autonomous-run.md` |
-| 接手别人或上一轮没做完的工作 | `playbooks/session-pickup.md` |
-| 用户明确要求暂停、收尾留档 | `playbooks/pause-safely.md` |
-| 开 PR（其他手册的最后一步） | `playbooks/opening-a-pr.md` |
-| 盯 PR、CI、评审意见 | `playbooks/babysit.md` |
-| 合入、部署、发布 | `playbooks/shipping.md` |
-| 清理工作树、模拟器、磁盘 | `playbooks/worktree-cleanup.md` |
-| 大型、跨领域、无人值守，或以上都不合适 | `playbooks/figure-it-out.md` |
