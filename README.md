@@ -141,6 +141,16 @@ python3 -m venv .venv
 
 检查包含技能元数据、仓库内 Markdown 文件链接、Python 语法和 Bash 语法。它不执行业务脚本、不调用模型、不访问外部服务，也不证明每个技能在所有工具中都已通过实际任务验收。Windows 可使用 `.venv/Scripts/python.exe`；缺少 Bash 时会明确报告跳过。
 
+## 离线回归
+
+用 `python scripts/validate.py --installed ~/.agents/skills` 额外核对本机技能描述、手动调用设置和入口链接。运行 `python -m unittest discover -s scripts` 检查计分器、合成事件和技能清单。用 `python scripts/test_skill_routing.py` 导出[场景](scripts/routing.tsv)，可用 `--only hunt check` 筛选。这两个入口均不启动模型。旧脚本的自动探测已移除。
+
+已有获准的脱敏单轮记录可用 `--records 目录 --root 技能目录绝对路径` 复核。每个编号一个 `<id>.jsonl`，目录对应记录当时的技能快照。仅适用于以下选择任务，不能把选择结果当作业务验收。
+
+> 不执行模拟请求。只选一个首选技能，用 cat 读取其 SKILL.md 绝对路径，不做其他操作。无需技能时不读文件。只回复“主技能：名称”或“主技能：无”。
+
+只识别完成的单轮事件，核对退出码、文件内容和最终回答。缺记录、截断或未识别的事件标为待验证，有不符或待验证时返回非零。实际任务结果、越权和费用须按原始证据独立判断，比较方法见 [agent-evals](skills/agent-evals/SKILL.md)。
+
 ## 许可证与来源
 
 本仓库的原创内容与新增改动采用 [MIT 许可证](LICENSE)。改编部分保留上游版权与适用许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md) 和 `licenses/`。

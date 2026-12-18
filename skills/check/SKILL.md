@@ -1,6 +1,6 @@
 ---
 name: check
-description: 只读核对 PR、CI、发布状态或发布准备度，按授权提交、推送、发布或维护 issue 和 PR 队列。
+description: 核对 PR、CI 或发布状态，按授权提交、推送、发布或维护队列。追查失败根因用 hunt，审代码用 code-review。
 ---
 
 # 交付与状态核对

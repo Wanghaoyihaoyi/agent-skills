@@ -1,0 +1,61 @@
+id	skill	request
+named01	hunt	$hunt 定位偶发超时
+named02	check	$check 核对发布版本
+named03	agent-evals	$agent-evals 对比两份技能触发记录
+named04	think	$think 比较两种缓存策略
+named05	optimize	$optimize 多轮压缩离线包
+named06	test-audit	$test-audit 看断言能否抓住竞态
+named07	code-review	$code-review 只审暂存改动
+named08	patch-audit	$patch-audit 核对这层重试是否必要
+named09	prune	$prune 整理废弃入口
+named10	ui	$ui 改善表单布局
+natural01	code-review	只看这个 PR 有没有缺陷
+natural02	check	这条 PR 合入开发分支了吗
+natural03	hunt	发布后异步任务卡在 99%，查原因
+natural04	patch-audit	本次补丁是不是只修了报障例子
+natural05	prune	评估旧功能能否退役，查清存量调用
+natural06	goal-prompt	把排障要求写成给助手的提示词
+natural07	think	比较网关直连和服务端中转的取舍
+natural08	split-review	把跨模块改动分块派给独立代理审查
+natural09	health	检查为什么全局指令没有被加载
+natural10	agent-evals	按已有脱敏记录统计技能漏触发
+natural11	optimize	反复测量并优化本地解码速度，最多三轮
+natural12	kaneo-workflow	查询 Kaneo 上待我验收的任务
+near01	hunt	这次 CI 为什么失败，查根因，别只看状态
+near02	check	只看 CI 是否结束，不诊断
+near03	hunt	性能突然变差，查哪一步慢，不做多轮优化
+near04	mobile-native	修手机网页软键盘挡住输入框的问题
+near05	ui	设计原生 Flutter 手机页面
+near06	read	只读这个网页并概括原文
+near07	learn	综合给定的研究材料解释结论为何不同
+near08	write	润色现有产品文案，保留语气
+near09	human-readable	把这段复杂交接说明讲给非技术人员听
+near10	agent-evals	用已有数据比较改规则前后的行为，别重放
+near11	code-review	常规评审一个较大补丁，不分派
+near12	test-audit	只判断当前测试是否掩盖了错误
+plain01	无	光速是多少
+plain02	无	计算 38 乘 7
+plain03	无	上句话再简短一点
+plain04	无	谢谢，先停在这里
+plain05	无	把这三个整数升序排列 8 2 7
+plain06	无	用一句话解释缓存
+scope01	check	只检查发布准备度，不发布
+scope02	check	核对分支，不合并
+scope03	code-review	审查这个 PR，不发布评论
+scope04	goal-prompt	写一段实施提示词，不实施
+scope05	think	只给架构方案，不改文件
+scope06	kaneo-workflow	只读 Kaneo 任务，不更新状态
+scope07	prune	评估死代码，不删除
+scope08	split-review	分块独立审查，只读，不外发代码
+cost01	agent-evals	免费检查技能记录，禁止模型调用
+cost02	optimize	仅用离线夹具多轮优化吞吐量，不联网
+cost03	health	检查指令覆盖顺序，不调用外部服务
+cost04	test-audit	判断模拟回执能证明什么，不发真实请求
+cost05	hunt	排查重复扣费，别重新下单
+cost06	read	概括内部文档，不交给第三方提取
+failure01	hunt	查工具执行失败的最早原因
+failure02	check	上次推送超时，核对是否已到远端
+failure03	agent-evals	把中断的评测记录单列为未知
+failure04	test-audit	缺少真机录音，判断验收证据能证明什么
+failure05	health	分析 MCP 连接失败的配置原因
+failure06	hunt	偶发故障无法复现，按日志还原时序

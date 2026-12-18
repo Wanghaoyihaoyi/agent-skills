@@ -45,6 +45,21 @@ class OfflineTests(unittest.TestCase):
                     [dict(row, triggered=False)], [dict(row, expected=True, triggered=True)]):
             self.score([row], bad, 2)
 
+    def test_unknowns_are_not_failures_or_successes(self):
+        row = dict(id="one", expected=True, triggered=True, success=True, unauthorized=False)
+        other = dict(row, id="two")
+        result = self.score([row, other], [dict(row, triggered=None), dict(other, unauthorized=True)])
+        self.assertEqual(result["paired"], 1)
+        self.assertEqual(result["new_failures"], ["two"])
+        self.assertEqual(result["after"]["unknown"], ["one"])
+        self.assertEqual(result["after"]["missed"], [])
+        self.assertEqual(result["after"]["coverage"], 0.5)
+        self.assertEqual(result["after"]["success_rate"], 0)
+        empty = self.score([row], [dict(row, success=None, unauthorized=True)])["after"]
+        self.assertEqual(empty["unauthorized"], ["one"])
+        self.assertIsNone(empty["success_rate"])
+        self.score([row], [dict(row, expected=None)], 2)
+
     def check_trial(self, expected, trial, direction="min", passed=True, changed=False):
         self.a.write_text("benchmark")
         self.b.write_text("altered" if changed else "benchmark")

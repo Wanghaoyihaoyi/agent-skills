@@ -1,6 +1,6 @@
 ---
 name: health
-description: "Audits agent config, instruction drift, hooks or MCP, and AI maintainability. Use when Claude, Codex, or Pi setup looks wrong, or to evaluate a misleading AGENTS.md instruction with a controlled replay. Not for application bugs or PR review."
+description: 诊断开发代理配置、指令加载、MCP、钩子及可维护性，按授权隔离重放单条指令。已有行为记录计分用 agent-evals。
 ---
 
 # Health: Agent-Assisted Engineering Health
@@ -24,4 +24,4 @@ description: "Audits agent config, instruction drift, hooks or MCP, and AI maint
 
 ## 单条指令的对照重放
 
-当近期会话表明某条 `AGENTS.md` 指令可能误导代理或造成无效工作时，读取 [指令对照重放](references/instruction-replay.md)。普通审计只给证据和实验方案；用户已要求实验时，在有效授权下隔离重放同一提示词、仓库快照和模型，只改变该条规则，对比任务质量、行为及成本。此模式独立于上述只读采集器，不因 health 审计自动启动；没有运行的对照不得称为效果验证。
+按[重放方法](references/instruction-replay.md)设计实验。普通审计止于方案，模型重放须有对应授权，不能因配置检查自动启动。未运行时不宣称有效。

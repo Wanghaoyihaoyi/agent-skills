@@ -1,6 +1,6 @@
 ---
 name: hunt
-description: 定位实际发生的故障、回归、卡顿、成本或 CI 异常，按授权修复。审查尚未出现故障的代码改动用 code-review。
+description: 定位已发生的故障、性能回退、异常费用或 CI 失败，按授权修复。只查状态用 check，主动多轮调优用 optimize。
 ---
 
 # 故障定位

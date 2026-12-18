@@ -1,94 +1,27 @@
 ---
 name: write
-description: "Rewrites and polishes Chinese or English prose, technical instructions, and product copy. Use when drafting, editing, localizing, or cutting AI tone. Not for code comments or commit messages."
+description: 撰写、润色、翻译或本地化中英文文章和产品文案。普通回复、代码注释和提交信息不触发。
 ---
 
 # Write: Cut the AI Taste
 
 > 来源：基于 [Tw93 / Waza 的 write 技能](https://github.com/tw93/Waza/tree/main/skills/write) 改编。保留 Tw93 的 [MIT 版权声明](LICENSE)。
 
-Strip AI patterns from prose and rewrite it to sound human. Do not improve vocabulary; remove the performance of improvement.
+从原文判断语言、读者和语气。小改只处理相关句子，保留作者的判断、情绪和有意的表达。词表只供识别问题，别机械替换。遇到“不像我写的”时检查全文同类问题。
 
-## Outcome Contract
+## 保留原意
 
-- Outcome: the prose preserves the author's intent while sounding natural for its audience and surface.
-- Done when: meaning, factual claims, and structure are preserved unless the user asked to change them, and AI-like wording is removed; punctuation and mixed-language typography match the user's or project's conventions, with the optional checker used only where its rules apply.
-- Evidence: supplied text, target audience, project style references, release or product state, and requested language.
-- Output: edited prose for pasted text; for repository edits, a scoped diff and the requested verification or delivery receipt.
+- 默认原位编辑。未经要求不重排章节，不删图片、链接、元数据或示例，不改引语和证言。结构调整先列改动点，删除说明原因。
+- 作者定稿只修错字、病句和明显模板腔，逐句列出删改。恢复原文时对照误改前最近版本。普通粘贴改写直接给成稿。
+- 代写不虚构经历、引语、态度或数字。产品事实核实现行版本；[历史偏好](references/durable-context.md)仅供参考。长文按现有材料定篇幅，缺关键材料再查证或询问。
+- 批量处理先确定日期范围和各语言版本，交付时核对已改、未改和缺失项。仓库修改说明差异和验证，发布另按授权。
 
-## Durable Context Preflight
+## 按需查阅
 
-See [references/durable-context.md](references/durable-context.md) for when durable context is in scope and the redaction gate that applies before any of it becomes a durable rule.
+按原文选[中文](references/write-zh.md)或[英文](references/write-en.md)，其他语言沿用当地惯例。专门任务只查相关资料。
 
-For `/write`: the supplied text and current release state override memory. Durable preferences can set brevity, tone, and social-post shape; they do not override the hard rule to edit in place, keep meaning intact, and avoid change lists unless the user explicitly asks or the input is the author's own finished draft.
+- [发布说明](references/mode-release-notes.md)、[中文更新与社交文案](references/write-zh-release-notes.md)、[公开回复](references/mode-public-reply.md)
+- [技术说明](references/write-technical.md)、[长文结构](references/mode-long-form.md)、[文档审阅、段落衔接与社交帖子](references/specialized-review.md)
+- [中英对照](references/write-zh-bilingual.md)、[多语言产品文案](references/write-product-localization.md)，含中文时结合中英对照。
 
-## Core Stance
-
-This skill is a catalog of smells, not a checklist to run top to bottom. Use it to recognize AI taste, then make judgment calls. The reference files are catalogs; do not try to apply every rule to every text. Applying more rules is not doing a better job.
-
-- **Over-editing is failure, equal to under-editing.** If a sentence is already natural, clear, and stable, leave it. Most polish is subtraction (cut repetition, summary-tone, restated conclusions), not phrase-by-phrase replacement. When the input is the author's own finished draft, the default scope shrinks to typos, broken sentences, and clear AI tells: never rewrite their sentences for style, and return a per-sentence list of every deleted or rewritten sentence so the author can veto each one.
-- **A piece has a speaker.** Smooth prose that could belong to anyone has lost something. Keep the author's colloquial words, cadence, knowledge and judgments; deliberate authorial or genre choices take precedence over these defaults. The author's affection, frustration, pride, gratitude and personal convictions are content, even when abstract or phrased as a conclusion. Preserve their intensity; do not require external evidence for a feeling or replace it with a neutral observation. Read nearby paragraphs and author revisions to separate a real stance from stock rhetoric. If that distinction is uncertain, keep the sentence. Do not invent emotion or turn "what I did" into "what you must do."
-- **Banned-phrase lists and replacement tables are examples, not find-and-replace.** A flagged word that reads naturally in context stays. Match the smell, not the string. When source material exists, check it before flagging the author's wording; restore their words rather than paraphrasing them. When restoring copy, trace that passage's diffs to the nearest version before the unwanted edit and compare the restored text exactly; do not choose an older, shorter version or rewrite unrelated paragraphs.
-- **Prefer fewer, stronger edits.** Three changes that matter beat thirty mechanical swaps that flatten the voice.
-
-## Pre-flight
-
-1. **Locate the text.** Read named files or discover posts in the supplied repository before asking the user to paste anything. For "latest N," freeze the dated article set and its language mirrors, then account for each as edited, unchanged with reason, or unavailable.
-2. **Audience locked?** If the intended audience is unclear and cannot be inferred from the text (blog reader vs RFC vs email), ask before editing. Junior engineer and senior architect prose should read completely different.
-3. **Language detected from the text being edited**, not the user's command:
-   - Contains Chinese characters + release notes or social post mode loads `references/write-zh-release-notes.md` on top of `references/write-zh.md`
-   - Bilingual or translation review loads `references/write-zh-bilingual.md` and the language references for both versions
-   - Product/site/app localization review across multiple locales loads `references/write-product-localization.md`; also load `references/write-zh-bilingual.md` when Chinese copy is present
-   - Contains Chinese characters (default prose) loads `references/write-zh.md`
-   - English prose loads `references/write-en.md`
-   - Other languages follow their own conventions and the supplied style; do not classify every non-Chinese text as English
-
-## Mode Picker
-
-Default is a line-level rewrite of the supplied text. Take a mode only when its row matches, and load a mode file only when its row points at one.
-
-| Ask | Mode |
-|---|---|
-| Release note, changelog entry, update-feed copy | load `references/mode-release-notes.md` |
-| Maintainer reply on a public issue or PR | load `references/mode-public-reply.md` |
-| Installation steps, operating instructions, error text, or tool descriptions to clarify; wording-only edits to agent instructions | load `references/write-technical.md` for those passages, alongside the language reference; prompt design and code behavior stay outside this mode |
-| Long draft with several sections, tables, or images that needs structural work | load `references/mode-long-form.md` |
-| EN/CN pair or mixed Chinese/English copy to check for drift | load `references/write-zh-bilingual.md`, which owns the judgment the Punctuation Gate does not check |
-| Product, site, or app copy across locales ("本地化文案", "多语言文案", "localization copy", "i18n copy", runtime catalog, release feed copy) | load `references/write-product-localization.md` and follow its review procedure; add `references/write-zh-bilingual.md` when Chinese is a locale |
-| Document, PDF, or white paper to review | [Document Review](references/specialized-review.md#document-review-mode) |
-| Paragraphs that read disconnected | [Paragraph Coherence](references/specialized-review.md#paragraph-coherence-mode) |
-| Tweet, thread, or launch post | [Tweet / Social Post](references/specialized-review.md#tweet--social-post-mode) |
-
-For substantive document reviews, paragraph coherence checks or social copy, open only the applicable [specialized editing mode](references/specialized-review.md). For a small wording edit, use the supplied intent and audience, make the smallest useful change and stop; do not run a document-wide preflight.
-
-## Hard Rules
-
-- **Meaning first, style second.** If removing an AI pattern would change the author's intended meaning, keep the original. Removing promotion does not remove legitimate product descriptions, licensing information, or related-product explanations. Broad copy cleanup does not authorize rewriting attributed quotations or testimonials; preserve their wording unless explicitly included in the edit scope, and distinguish any paraphrase from a verbatim quote.
-- **No silent restructuring.** Do not reorganize headings, reorder paragraphs, or merge sections unless structural changes are explicitly requested. Edit in place. Structural assets are not cleanup noise: image placeholders, links, frontmatter, and example blocks stay unless the user asked to remove them, and any deletion gets listed with its reason instead of discovered later in the diff. (Exception: `references/mode-long-form.md` treats structural cuts and merges as in-scope, since structure is the main problem there; it still proposes them as change-points first instead of doing them silently.)
-- **No invented first-person experience.** When ghostwriting as the author, every personal anecdote, tool history, opinion, and quote must come from the supplied material or the author's published writing, and so does any color used to replace a flagged phrase: fix by subtraction, not by fresh imagery. The material lacking an example is a question to ask, not a gap to fill. When available and relevant, use the author's supplied or published pieces as a voice baseline. Missing published examples do not block an ordinary draft; use the requested tone without inventing their experiences or opinions.
-- **Material gate before drafting long-form.** When asked to write rather than edit, count what you actually hold before choosing a length: supplied experience, numbers, quotes, actions, and verifiable public sources. A category name is not a material, and a restated idea is not a second material. Reasoning connects material; it does not breed material. If you cannot name a distinct material for each planned section, the plan is longer than the evidence. Resolve it by researching first, asking at most three questions in one round, or shipping a shorter piece. A target word count is not a reason to pad with invented examples or a fourth phrasing of the same point.
-- **Shorter than the first draft wants to be.** Outward copy (README paragraphs, tweets, release notes, maintainer replies) defaults to the length of the user's previously accepted pieces; when a physical constraint exists (tweet fold line, single-line rendering), derive the budget from the constraint before writing, not after the user trims it.
-- **Artifact-grounded claims.** For launch copy, release notes, social posts, product pages, and public replies, ground factual claims in real source material: current app behavior, runnable artifact, screenshot, product page, release page, changelog, issue/PR, or user-provided draft. Do not present handoffs, plans, old memory, or stale screenshots as current product truth, and do not turn concrete product evidence into generic marketing language. Compare the draft against the shipping artifact and tighten until the two agree.
-- **Typography follows the actual style.** Avoid decorative punctuation when it distracts, but punctuation alone is not evidence of AI writing. Preserve intentional author choices, quotations and required titles; apply dash, emoji and spacing restrictions only when the user or target style requires them.
-- **Route bundled work without dropping it.** Code comments and commit messages stay outside this prose skill. When explicitly requested alongside writing, handle them through the appropriate workflow or native capability and keep them in the same completion ledger; this skill grants no extra write or publishing authority.
-- **Match the requested handoff.** Pasted-text rewrites need no explanation, except the per-sentence change list for the author's own finished draft. Repository edits need the scoped diff and verification; complete explicitly authorized commit/push steps under the project's rules. A prose-only output convention must not hide unfinished delivery.
-
-## Punctuation Gate
-
-The bundled checker is an optional aid for its documented Chinese, English and Japanese rules. Resolve it at `scripts/check-punctuation.sh` beside this installed `SKILL.md`; do not assume a former dispatcher layout. If Bash is unavailable, use the adjacent Python checker with a supported Python runtime, or inspect the typography directly.
-
-```bash
-bash "<skill-dir>/scripts/check-punctuation.sh" --lang <zh|en|ja|auto> <file>
-```
-
-The helper encodes a strict house style, including dash restrictions. It is not a universal language validator: findings that conflict with the user's style, quotations or intentional author choices are not mandatory edits. Inspect suggestions before applying them; do not run `--fix` blindly on protected text. Pass an explicit supported language for mixed text. Unsupported languages use an appropriate available tool or manual review, not a false checker pass. Missing optional helpers do not block a simple rewrite.
-
-## Gotchas
-
-| What happened | Rule |
-|---|---|
-| User flagged one word as "not my voice"; only that instance was fixed | A flagged word marks a smell class, not a typo. Sweep the whole text for the same class (same register, same template shape) before returning |
-
-## Output
-
-Follow the Outcome Contract. For batch edits, reconcile the original article set and mirrors before reporting completion. State missing source or verification without treating it as a pass.
+标点遵循目标风格。可用 `bash scripts/check-punctuation.sh --lang zh 文件` 辅助检查，也支持 en、ja、auto。混排明确指定语言。逐条核对建议，保护引语和刻意用法，不盲目批改。

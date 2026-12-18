@@ -68,6 +68,28 @@ class MaintenanceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn('incomplete: missing SKILL.md', result.stderr)
 
+    def test_installed_conflicts_and_links(self):
+        skill = self.root / 'demo'
+        (skill / 'agents').mkdir(parents=True)
+        manifest = skill / 'SKILL.md'
+        manifest.write_text('---\nname: demo\ndescription: Offline fixture\n'
+                            'disable-model-invocation: true\n---\n[guide](guide.md)\n')
+        policy = skill / 'agents/openai.yaml'
+        policy.write_text('policy: {allow_implicit_invocation: true}')
+        args = [ROOT / 'scripts/validate.py', '--installed', self.root]
+        failed = subprocess.run([sys.executable, *args], capture_output=True, text=True)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn('manual skill', failed.stderr)
+        self.assertIn('missing linked file', failed.stderr)
+        policy.write_text('policy: {allow_implicit_invocation: false}')
+        (skill / 'guide.md').touch()
+        self.assertIn('PASS: 1 installed', self.run_script(*args))
+        (self.root / 'other').mkdir()
+        (self.root / 'other/SKILL.md').write_text('---\nname: other\ndescription: Offline fixture\n---\n')
+        failed = subprocess.run([sys.executable, *args], capture_output=True, text=True)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn('duplicate description', failed.stderr)
+
     def test_subproject_does_not_use_repository_tag(self):
         app = self.repo_with_component()
         output = self.run_script(RELEASE_GATE, '--root', app)

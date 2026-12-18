@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check package structure and syntax without executing skill workflows."""
 
+import argparse
 from pathlib import Path
 import re
 import shutil
@@ -11,6 +12,9 @@ import yaml
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--installed', type=Path, help='also check direct local skill manifests')
+    installed = parser.parse_args().installed
     root = Path(__file__).resolve().parents[1]
     skills = sorted(path for path in (root / 'skills').iterdir()
                     if path.is_dir() and not path.name.startswith('.'))
@@ -19,8 +23,14 @@ def main():
     python_count = bash_count = 0
     if not skills:
         errors.append('No skills found')
-    for skill in skills:
-        manifest = skill / 'SKILL.md'
+    local = sorted(installed.glob('*/SKILL.md')) if installed else []
+    if installed and not local:
+        errors.append('No installed skills found')
+    manifests = [skill / 'SKILL.md' for skill in skills]
+    manifests.extend(local)
+    descriptions = {}
+    for manifest in manifests:
+        skill = manifest.parent
         if not manifest.is_file():
             errors.append(f'{skill.name}: missing SKILL.md')
             continue
@@ -35,10 +45,18 @@ def main():
             description = data.get('description')
             if not isinstance(description, str) or not description.strip() or len(description) > 1024:
                 raise ValueError('description must contain 1 to 1024 characters')
-        except (yaml.YAMLError, ValueError) as error:
+            other = descriptions.setdefault(' '.join(description.split()), skill.name)
+            if other != skill.name:
+                raise ValueError(f'duplicate description with {other}')
+            if data.get('disable-model-invocation') is True:
+                config = yaml.safe_load((skill / 'agents/openai.yaml').read_text(encoding='utf-8'))
+                if config.get('policy', {}).get('allow_implicit_invocation') is not False:
+                    raise ValueError('manual skill needs matching Codex invocation policy')
+        except (OSError, AttributeError, yaml.YAMLError, ValueError) as error:
             errors.append(f'{skill.name}: {error}')
-    for path in sorted(root.rglob('*')):
-        relative = path.relative_to(root)
+    paths = sorted(root.rglob('*')) + local
+    for path in paths:
+        relative = path.relative_to(root) if root in path.parents else path
         if any(part in ('.git', '.venv', '__pycache__') for part in relative.parts) or not path.is_file():
             continue
         if path.suffix == '.md':
@@ -68,6 +86,8 @@ def main():
         print(f'FAIL: {len(errors)} errors', file=sys.stderr)
         return 1
     print(f'PASS: {len(skills)} skills, local file links, {python_count} Python files, {bash_count} Bash files')
+    if installed:
+        print(f'PASS: {len(local)} installed manifests')
     return 0
 
 

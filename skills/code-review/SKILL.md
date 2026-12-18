@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 审查改动、PR 或指定代码的正确性、安全和合同缺陷，维护审查规则。支持项目质量评估、分级审查、--fix 与 --comment。
+description: 审查代码改动、PR 或指定范围的缺陷，维护审查规则。普通审查不自动分派，明确需要分块独立审查时用 split-review。
 ---
 
 # 代码审查
