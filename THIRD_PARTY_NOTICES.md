@@ -70,3 +70,7 @@ Waza 的版权声明为 `Copyright (c) 2026 Tw93`，采用 [MIT 许可证](licen
 ## 语言可理解性参考
 
 2026-10-28 新增。`skills/human-readable/SKILL.md` 为独立编写，未复制论文全文；语言复杂度诊断思路参考 [arXiv:2610.29162](https://arxiv.org/abs/2610.29162) 的心理语言学发现。
+
+## 代理工作流参考
+
+规则评测、受限优化实验、任务规划、复盘、审查样例与动效验收参考 [51bodila / 101-percent-of-astra-6.3](https://github.com/51bodila/101-percent-of-astra-6.3/tree/e5148a18b37763ced5ac35968516495e084fe0e2) 的方法。优化实验亦参考 [Andrej Karpathy / autoresearch](https://github.com/karpathy/autoresearch)。说明和脚本独立编写。

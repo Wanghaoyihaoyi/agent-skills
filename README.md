@@ -1,6 +1,6 @@
 # Agent Skills
 
-在日常开发中维护的 20 个 AI 代理技能。覆盖需求梳理、问题排查、代码审查、架构精简、界面优化、研究和写作。
+在日常开发中维护的 22 个 AI 代理技能。覆盖需求梳理、问题排查、代码审查、架构精简、界面优化、研究和写作。
 
 这些技能采用 `SKILL.md` 目录格式，可用于 Codex、Claude Code 等支持 Agent Skills 的工具。其中 9 项技能基于 [Tw93](https://github.com/tw93)（[Mole](https://github.com/tw93/Mole) 的作者）的 [Waza](https://github.com/tw93/Waza) 仓库改编；其他参考来源也保留署名，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本仓库收录个人维护的通用技能，不包含平台内置技能、同步的第三方技能包或私有项目专用技能。
 
@@ -11,6 +11,7 @@
 | 工作方式 | [work-duck](skills/work-duck/SKILL.md) | 手动开启「开工鸭」，自主推进和接手开发任务，核实交付结果。改编自 Cursor pstack |
 | 需求与理解 | [goal-prompt](skills/goal-prompt/SKILL.md) | 把目标梳理成可执行任务，在已有授权下完成开发与交付 |
 | 需求与理解 | [think](skills/think/SKILL.md) | 在实施前明确方案、约束、取舍和验证方式 |
+| 开发与审查 | [optimize](skills/optimize/SKILL.md) | 隔离迭代本地性能指标，复测波动与回归 |
 | 开发与审查 | [hunt](skills/hunt/SKILL.md) | 先查清故障根因，再修复并验证 |
 | 开发与审查 | [code-review](skills/code-review/SKILL.md) | 审查改动、分支或 PR 的缺陷，逐项核实后报告 |
 | 开发与审查 | [adversarial-review](skills/adversarial-review/SKILL.md) | 通过另一家模型的命令行工具进行交叉审查 |
@@ -21,6 +22,7 @@
 | 交付与维护 | [kaneo-workflow](skills/kaneo-workflow/SKILL.md) | 开工检查待办，同步接手、交付和用户验收状态，补记独立工作 |
 | 交付与维护 | [batch-commit](skills/batch-commit/SKILL.md) | 将已授权改动按功能拆成清楚的提交 |
 | 交付与维护 | [check](skills/check/SKILL.md) | 检查发布准备度，完成已授权的交付和队列维护 |
+| 交付与维护 | [agent-evals](skills/agent-evals/SKILL.md) | 离线比较规则效果和技能误触发、漏触发 |
 | 交付与维护 | [health](skills/health/SKILL.md) | 检查代理配置、指令漂移与可维护性，按需对照重放单条规则 |
 | 界面 | [ui](skills/ui/SKILL.md) | 根据内容、品牌与场景自主设计，结合实际渲染和操作打磨界面 |
 | 界面 | [mobile-native](skills/mobile-native/SKILL.md) | 修复手机网页的触摸、滚动、安全区和显示问题 |
