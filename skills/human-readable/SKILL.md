@@ -21,8 +21,6 @@ Based on the psycholinguistic findings in arXiv:2610.29162.
 
 ## Efficiency
 
-- Do not automatically invoke another model for every response.
-- Prefer applying these rules during initial generation.
 - Perform an additional rewrite only when complexity or audience mismatch warrants it.
 - Avoid recursive rewriting.
 - Never delay urgent or time-sensitive responses for stylistic optimization.
