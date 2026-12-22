@@ -37,7 +37,7 @@ Lens definitions: `references/reviewer-lenses.md`. Prompt template: `references/
 
 ## Step 3 — Spawn reviewers on the opposite model
 
-Run from the isolated per-run directory above, with only material approved for that provider. Keep access scoped to that directory; do not attach the full repository by default. All reviewers are read-only. If the tool cannot reliably constrain what it can read or transmit, do not run it. Resolve `REVIEW_DIR` before changing directories. Check that the opposite CLI is installed and its current help supports the intended flags. The commands below are POSIX-shell examples, not a requirement for a particular operating system or tool API. Use the environment's supported process/background execution and polling; do not assume a tool parameter named `run_in_background` exists.
+Run from the isolated per-run directory above, with only material approved for that provider. Keep access scoped to that directory; do not attach the full repository by default. All reviewers are read-only. If the tool cannot reliably constrain what it can read or transmit, do not run it. Resolve `REVIEW_DIR` before changing directories. Check that the opposite CLI is installed and its current help supports the intended flags. The commands below are POSIX-shell examples, not a requirement for a particular operating system or tool API. Use the background execution the environment supports.
 
 **If you are Claude** — reviewers run on Codex:
 
