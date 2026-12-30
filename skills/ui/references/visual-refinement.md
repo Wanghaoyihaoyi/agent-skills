@@ -1,4 +1,22 @@
-# 参考图与渲染差异
+# 视觉层级与渲染差异
+
+## 先确定第一眼要看见什么
+
+用一组真实内容试排。选商品时让人先看清款式和差异，处理异常时让人先找到受影响的对象和可用操作。比较方案时可以改变主图占比、信息密度或操作位置，观察哪一种更容易完成任务。
+
+缩小画面看注意力落点。如果标题、徽标、按钮和背景都在抢眼，暂时减弱其中一项，再看任务是否更清楚。保留帮助辨认品牌、状态和操作的特征。需要强调的内容可以靠位置、留白、图像或材质突出。
+
+## 从现象找原因
+
+| 看到的现象 | 可以先试的调整 |
+| --- | --- |
+| 内容像一整块，分组不清 | 拉开组间距离、收紧组内距离。仍难区分时再加分隔线或背景层。 |
+| 卡片外框对齐，扫读仍吃力 | 对照标题、数字、图像主体和操作的实际边线。用长名称、缺图和多行说明检查同排内容。 |
+| 图标或文字看起来偏移 | 分别查看图标留白、字形基线和行框。按视觉重心校正图形，保留原有点击范围。 |
+| 选中项、焦点与普通项难区分 | 在实际主题中分别看文字、边界和背景对比，按需要加勾选标记、描边或文字。 |
+| 画面层次杂乱 | 看阴影、描边和底色各在区分什么。合并表达同一关系的效果，检查浮层阴影是否被裁切、嵌套圆角是否顺着内边距收敛。 |
+
+## 截图对照与验证
 
 **画面不像参考时**，先确认比较的是同一视口、主题、字体和内容状态。缩小看第一眼落在哪里、主次面积和留白关系，再按原尺寸比较文字换行、图像裁切、材质与边缘。参考的是气质时，保留起作用的关系，允许为实际内容重新构图。
 
@@ -8,6 +26,4 @@
 
 方法参考 [Damir Sokolovsky 的 unslop](https://github.com/heydamir/unslop)（CC BY 4.0），结合本技能的跨平台和任务导向约束调整。
 
-部分可访问性、动效和排版检查整理自原 UI 资料；其来源包括 [Impeccable](https://github.com/pbakaus/impeccable)（Apache 2.0）、[getdesign.md](https://getdesign.md)（MIT）和 [taste-skill](https://github.com/Leonxlnx/taste-skill)。
-
-方法参考 [emilkowalski/skills](https://github.com/emilkowalski/skills)、[Impeccable](https://github.com/pbakaus/impeccable)、[Vercel Agent Skills](https://github.com/vercel-labs/agent-skills)、[taste-skill](https://github.com/Leonxlnx/taste-skill) 和 [乔木设计评测](https://designskill.qiaomu.ai/)。
+部分可访问性、动效和排版检查参考了 [Impeccable](https://github.com/pbakaus/impeccable)（Apache 2.0）、[getdesign.md](https://getdesign.md)（MIT）和 [taste-skill](https://github.com/Leonxlnx/taste-skill)。

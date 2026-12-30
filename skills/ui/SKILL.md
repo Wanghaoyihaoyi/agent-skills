@@ -11,12 +11,14 @@ description: 设计、实现或评审 Web、Flutter 与原生界面。适合新�
 
 实现后查看实际渲染，用有代表性的内容在目标尺寸走一遍关键操作，无法渲染时说明原因。根据看到的效果继续打磨。检查内容遮挡、触控、真实业务状态与错误恢复。关键操作应支持键盘与读屏，焦点清楚、控件有可访问名称，状态不能只靠颜色区分。说明实际看过、操作过和仍未验证的部分。
 
-## 遇到具体问题再查
+## 按当前任务选读，简单修改可跳过
 
-- [参考图、排版与渲染差异](references/visual-refinement.md)
-- [批量操作、表单与数据比较](references/design-b-end.md)
-- [手机触控、键盘与手势冲突](references/design-mobile.md)
+- [视觉层级、排版与截图对照](references/visual-refinement.md)
+- [后台组件选型、表单与批量操作](references/design-b-end.md)
+- [看板、图表选型与数值比较](references/design-data-viz.md)
+- [手机导航、浮层、触控与键盘](references/design-mobile.md)
 - [桌面窗口、输入法与流式阅读](references/design-desktop-agent.md)
 - [过渡中断与减少动态效果](references/design-native-motion.md)
+- [设计评审与交付走查](references/design-review-table.md)
 
 改编自 [Tw93 / Waza](https://github.com/tw93/Waza/tree/main/skills/ui)，保留 [MIT 版权声明](LICENSE)。
